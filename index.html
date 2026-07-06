@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💖 Для Нурайым</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .card {
+        color: white;
+    }
+
+    h1 {
+        font-size: 2.2em;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    .yes {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .no {
+        background: #444;
+        color: white;
+        position: absolute;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .hearts {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+        0% {transform: translateY(100vh) scale(1);}
+        100% {transform: translateY(-10vh) scale(1.5);}
+    }
+
+    .confetti {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+<div class="confetti" id="confetti"></div>
+
+<div class="card" id="page1">
+    <h1>Нурайым ❤️</h1>
+    <p>Ты пойдёшь со мной гулять? 🥺</p>
+
+    <div style="font-size:50px;">🐱💖🐱</div>
+
+    <button class="yes" onclick="sayYes()">🟢 Да ❤️</button>
+    <button class="no" id="noBtn">🔴 Нет 😅</button>
+</div>
+
+<div class="card hidden" id="page2">
+    <h1>💖 Урааааа, Нурайым! 💖</h1>
+    <p>Спасибо, что согласилась! 🥹❤️</p>
+    <p>Буду ждать нашу прогулку.</p>
+    <p>С любовью, Алихан 🌹</p>
+
+    <button onclick="playMusic()">▶ Включить музыку</button>
+</div>
+
+<audio id="music">
+    <source src="https://www.youtube.com/watch?v=example" type="audio/mp3">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+// убегающая кнопка
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function sayYes() {
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+    startHearts();
+    startConfetti();
+}
+
+function startHearts() {
+    const hearts = document.getElementById("hearts");
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.classList.add("heart");
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (10 + Math.random() * 30) + "px";
+        hearts.appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+    }, 300);
+}
+
+function startConfetti() {
+    const confetti = document.getElementById("confetti");
+    setInterval(() => {
+        const c = document.createElement("div");
+        c.innerHTML = "🎉";
+        c.style.position = "absolute";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = "-20px";
+        c.style.fontSize = "20px";
+        c.style.animation = "float 3s linear";
+        confetti.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }, 200);
+}
+
+function playMusic() {
+    const audio = document.getElementById("music");
+    audio.play();
+}
+</script>
+
+</body>
+</html>
